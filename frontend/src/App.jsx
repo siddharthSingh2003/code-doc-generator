@@ -569,11 +569,6 @@ function App() {
 
     setFileTree({ name: rootName, type: "folder", children: newChildren });
     setExpandedFolders((prev) => new Set(prev).add(rootName));
-
-    // Default the project name to the uploaded file's name (extension stripped)
-    const nameWithoutExt = files[0].name.replace(/\.[^/.]+$/, "");
-    setProjectName(nameWithoutExt);
-
     e.target.value = "";
   };
 
@@ -637,6 +632,7 @@ function App() {
       setLanguage(getLanguageFromFilename(node.name));
       setActiveFilePath(path);
       setActiveFileName(node.name);
+      setProjectName(node.name.replace(/\.[^/.]+$/, ""));
     } catch (err) {
       setError("Failed to read file");
     }
