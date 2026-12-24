@@ -4,6 +4,8 @@ const openai = new OpenAI({
   apiKey: process.env.OPENAI_API_KEY
 });
 
+const MODEL = process.env.OPENAI_MODEL || 'gpt-4.1-mini';
+
 // Generate Documentation
 const generateDocumentation = async (code, language) => {
   try {
@@ -32,7 +34,7 @@ Please provide documentation in the following format:
 [Any important notes, warnings, or considerations]`;
 
     const response = await openai.chat.completions.create({
-      model: 'gpt-3.5-turbo',
+      model: MODEL,
       messages: [
         {
           role: 'user',
@@ -67,7 +69,7 @@ ${code}
 \`\`\``;
 
     const response = await openai.chat.completions.create({
-      model: 'gpt-3.5-turbo',
+      model: MODEL,
       messages: [
         {
           role: 'user',
@@ -121,7 +123,7 @@ MIT
 Return ONLY the markdown content, no extra text.`;
 
     const response = await openai.chat.completions.create({
-      model: 'gpt-3.5-turbo',
+      model: MODEL,
       messages: [
         {
           role: 'user',
